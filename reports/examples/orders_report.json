@@ -1,0 +1,500 @@
+{
+  "generated_at": "2026-11-26T12:35:02.793417+00:00",
+  "profile": {
+    "dataset_name": "orders",
+    "row_count": 2020,
+    "column_count": 5,
+    "memory_usage_bytes": 283051,
+    "duplicate_row_count": 18,
+    "generated_at": "2026-11-26T12:35:02.299062+00:00",
+    "columns": [
+      {
+        "name": "order_id",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 2000,
+        "unique_pct": 99.0099,
+        "is_numeric": true,
+        "numeric_stats": {
+          "min": 1.0,
+          "max": 2000.0,
+          "mean": 1002.0509900990099,
+          "median": 1003.5,
+          "std": 576.2473305915362,
+          "q1": 503.75,
+          "q3": 1499.25
+        },
+        "categorical_top_values": null,
+        "outlier_count": 0,
+        "outlier_method": "iqr"
+      },
+      {
+        "name": "customer_id",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 505,
+        "unique_pct": 25.0,
+        "is_numeric": true,
+        "numeric_stats": {
+          "min": 1.0,
+          "max": 546.0,
+          "mean": 255.88861386138615,
+          "median": 257.0,
+          "std": 143.61198055686287,
+          "q1": 132.75,
+          "q3": 376.0
+        },
+        "categorical_top_values": null,
+        "outlier_count": 0,
+        "outlier_method": "iqr"
+      },
+      {
+        "name": "amount",
+        "dtype": "float64",
+        "missing_count": 25,
+        "missing_pct": 1.2376,
+        "unique_count": 1718,
+        "unique_pct": 85.0495,
+        "is_numeric": true,
+        "numeric_stats": {
+          "min": -80.28,
+          "max": 60330.0,
+          "mean": 191.16038095238096,
+          "median": 32.94,
+          "std": 2465.171466609944,
+          "q1": 21.44,
+          "q3": 48.85
+        },
+        "categorical_top_values": null,
+        "outlier_count": 119,
+        "outlier_method": "iqr"
+      },
+      {
+        "name": "status",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 5,
+        "unique_pct": 0.2475,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "cancelled",
+            538
+          ],
+          [
+            "pending",
+            499
+          ],
+          [
+            "delivered",
+            486
+          ],
+          [
+            "shipped",
+            484
+          ],
+          [
+            "unknown_status",
+            13
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      },
+      {
+        "name": "order_date",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 180,
+        "unique_pct": 8.9109,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "2024-06-18",
+            20
+          ],
+          [
+            "2024-06-07",
+            19
+          ],
+          [
+            "2024-08-14",
+            19
+          ],
+          [
+            "2024-09-02",
+            18
+          ],
+          [
+            "2024-07-06",
+            18
+          ],
+          [
+            "2024-07-22",
+            17
+          ],
+          [
+            "2024-09-06",
+            17
+          ],
+          [
+            "2024-09-15",
+            17
+          ],
+          [
+            "2024-06-20",
+            17
+          ],
+          [
+            "2024-10-14",
+            17
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      }
+    ]
+  },
+  "score": {
+    "dataset_name": "orders",
+    "overall_score": 98.9,
+    "completeness_score": 99.75,
+    "uniqueness_score": 99.11,
+    "validity_score": 99.25,
+    "consistency_score": 96.07,
+    "weights": {
+      "completeness": 0.3,
+      "uniqueness": 0.2,
+      "validity": 0.35,
+      "consistency": 0.15
+    },
+    "explanation": "Overall = completeness*0.30 + uniqueness*0.20 + validity*0.35 + consistency*0.15 = 99.8*0.30 + 99.1*0.20 + 99.3*0.35 + 96.1*0.15 = 98.9",
+    "top_issues": [
+      {
+        "dimension": "consistency",
+        "column_or_rule": "amount",
+        "impact": 11.78,
+        "detail": "119 outliers (5.9% of rows)"
+      },
+      {
+        "dimension": "validity",
+        "column_or_rule": "order_id:unique",
+        "impact": 1.98,
+        "detail": "40/2020 records failed (duplicate value in column declared unique)"
+      },
+      {
+        "dimension": "validity",
+        "column_or_rule": "amount:not_null",
+        "impact": 1.24,
+        "detail": "25/2020 records failed (value is null/missing)"
+      },
+      {
+        "dimension": "validity",
+        "column_or_rule": "amount:range",
+        "impact": 1.24,
+        "detail": "25/2020 records failed (value outside allowed range [0, 5000])"
+      },
+      {
+        "dimension": "completeness",
+        "column_or_rule": "amount",
+        "impact": 1.24,
+        "detail": "1.2% missing"
+      },
+      {
+        "dimension": "uniqueness",
+        "column_or_rule": "<dataset>",
+        "impact": 0.89,
+        "detail": "18 duplicate rows"
+      },
+      {
+        "dimension": "validity",
+        "column_or_rule": "customer_id:referential_integrity",
+        "impact": 0.89,
+        "detail": "18/2020 records failed (value not present in customers.customer_id)"
+      },
+      {
+        "dimension": "validity",
+        "column_or_rule": "status:allowed_values",
+        "impact": 0.64,
+        "detail": "13/2020 records failed (value not in allowed set ['pending', 'shipped', 'delivered', 'cancelled'])"
+      }
+    ]
+  },
+  "validation": {
+    "dataset_name": "orders",
+    "row_count": 2020,
+    "passed": false,
+    "total_rules": 8,
+    "passed_rules": 3,
+    "failed_record_count": 118,
+    "results": [
+      {
+        "column": "order_id",
+        "type": "not_null",
+        "label": "order_id:not_null",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      },
+      {
+        "column": "order_id",
+        "type": "unique",
+        "label": "order_id:unique",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 40,
+        "pass_rate": 98.02,
+        "failure_reason": "duplicate value in column declared unique",
+        "example_failed_indices": [
+          442,
+          447,
+          613,
+          654,
+          674,
+          808,
+          858,
+          1131,
+          1149,
+          1210,
+          1264,
+          1282,
+          1315,
+          1468,
+          1482,
+          1496,
+          1636,
+          1682,
+          1699,
+          1813
+        ]
+      },
+      {
+        "column": "customer_id",
+        "type": "not_null",
+        "label": "customer_id:not_null",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      },
+      {
+        "column": "customer_id",
+        "type": "referential_integrity",
+        "label": "customer_id:referential_integrity",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 18,
+        "pass_rate": 99.11,
+        "failure_reason": "value not present in customers.customer_id",
+        "example_failed_indices": [
+          282,
+          341,
+          425,
+          656,
+          813,
+          924,
+          928,
+          1015,
+          1030,
+          1132,
+          1237,
+          1434,
+          1462,
+          1670,
+          1768,
+          1837,
+          1962,
+          1996
+        ]
+      },
+      {
+        "column": "amount",
+        "type": "not_null",
+        "label": "amount:not_null",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 25,
+        "pass_rate": 98.76,
+        "failure_reason": "value is null/missing",
+        "example_failed_indices": [
+          139,
+          265,
+          369,
+          530,
+          663,
+          771,
+          806,
+          966,
+          990,
+          1038,
+          1076,
+          1179,
+          1205,
+          1240,
+          1321,
+          1349,
+          1429,
+          1451,
+          1588,
+          1718
+        ]
+      },
+      {
+        "column": "amount",
+        "type": "range",
+        "label": "amount:range",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 25,
+        "pass_rate": 98.76,
+        "failure_reason": "value outside allowed range [0, 5000]",
+        "example_failed_indices": [
+          74,
+          284,
+          378,
+          415,
+          464,
+          472,
+          488,
+          665,
+          706,
+          722,
+          782,
+          864,
+          1080,
+          1245,
+          1308,
+          1405,
+          1459,
+          1497,
+          1585,
+          1593
+        ]
+      },
+      {
+        "column": "status",
+        "type": "allowed_values",
+        "label": "status:allowed_values",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 13,
+        "pass_rate": 99.36,
+        "failure_reason": "value not in allowed set ['pending', 'shipped', 'delivered', 'cancelled']",
+        "example_failed_indices": [
+          60,
+          92,
+          138,
+          325,
+          474,
+          712,
+          826,
+          1189,
+          1197,
+          1264,
+          1500,
+          1699,
+          1744
+        ]
+      },
+      {
+        "column": "order_date",
+        "type": "date",
+        "label": "order_date:date",
+        "severity": "error",
+        "total_checked": 2020,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      }
+    ]
+  },
+  "drift": {
+    "baseline_name": "orders_v2",
+    "current_name": "orders",
+    "has_schema_drift": true,
+    "has_data_drift": true,
+    "schema_changes": [
+      {
+        "change_type": "removed_column",
+        "column": "discount_code",
+        "detail": "column 'discount_code' was removed"
+      }
+    ],
+    "column_drifts": [
+      {
+        "column": "order_id",
+        "missing_pct_before": 0.0,
+        "missing_pct_after": 0.0,
+        "missing_pct_delta": 0.0,
+        "distribution_test": "ks_2samp",
+        "distribution_statistic": 1.0,
+        "distribution_p_value": 0.0,
+        "drifted": true,
+        "reason": "numeric distribution shifted (KS statistic=1.000, p=0.0000)"
+      },
+      {
+        "column": "customer_id",
+        "missing_pct_before": 0.0,
+        "missing_pct_after": 0.0,
+        "missing_pct_delta": 0.0,
+        "distribution_test": "ks_2samp",
+        "distribution_statistic": 0.031683168316831656,
+        "distribution_p_value": 0.262714296978313,
+        "drifted": false,
+        "reason": "no significant drift detected"
+      },
+      {
+        "column": "amount",
+        "missing_pct_before": 1.238,
+        "missing_pct_after": 1.238,
+        "missing_pct_delta": 0.0,
+        "distribution_test": "ks_2samp",
+        "distribution_statistic": 0.2065162907268171,
+        "distribution_p_value": 1.2343159712872995e-37,
+        "drifted": true,
+        "reason": "numeric distribution shifted (KS statistic=0.207, p=0.0000)"
+      },
+      {
+        "column": "status",
+        "missing_pct_before": 10.0,
+        "missing_pct_after": 0.0,
+        "missing_pct_delta": -10.0,
+        "distribution_test": "chi2",
+        "distribution_statistic": 14.382312244204622,
+        "distribution_p_value": 0.006169724636051505,
+        "drifted": true,
+        "reason": "categorical distribution shifted (chi2=14.382, p=0.0062)"
+      },
+      {
+        "column": "order_date",
+        "missing_pct_before": 0.0,
+        "missing_pct_after": 0.0,
+        "missing_pct_delta": 0.0,
+        "distribution_test": "chi2",
+        "distribution_statistic": 375.54484021740217,
+        "distribution_p_value": 4.995262087862804e-16,
+        "drifted": true,
+        "reason": "categorical distribution shifted (chi2=375.545, p=0.0000)"
+      }
+    ],
+    "alerts": [
+      "[SCHEMA] column 'discount_code' was removed",
+      "[DRIFT] order_id: numeric distribution shifted (KS statistic=1.000, p=0.0000)",
+      "[DRIFT] amount: numeric distribution shifted (KS statistic=0.207, p=0.0000)",
+      "[DRIFT] status: categorical distribution shifted (chi2=14.382, p=0.0062)",
+      "[DRIFT] order_date: categorical distribution shifted (chi2=375.545, p=0.0000)"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test / coverage
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# QualityFlow runtime artifacts (keep the curated examples under reports/examples)
+/data_quality.db
+/logs/
+/reports/*.html
+/reports/*.json
+!/reports/examples/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

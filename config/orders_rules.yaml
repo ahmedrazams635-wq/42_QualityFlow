@@ -1,0 +1,34 @@
+# Sample validation rule configuration for the orders dataset.
+# Each rule targets one column and one check type. Supported types:
+# not_null, unique, dtype, range, regex, allowed_values,
+# referential_integrity, date.
+rules:
+  - column: order_id
+    type: not_null
+
+  - column: order_id
+    type: unique
+
+  - column: customer_id
+    type: not_null
+
+  - column: customer_id
+    type: referential_integrity
+    ref_dataset: customers
+    ref_column: customer_id
+
+  - column: amount
+    type: not_null
+
+  - column: amount
+    type: range
+    min: 0
+    max: 5000
+
+  - column: status
+    type: allowed_values
+    values: [pending, shipped, delivered, cancelled]
+
+  - column: order_date
+    type: date
+    format: "%Y-%m-%d"

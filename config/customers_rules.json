@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"column": "customer_id", "type": "not_null"},
+    {"column": "customer_id", "type": "unique"},
+    {"column": "email", "type": "regex", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"},
+    {"column": "country", "type": "allowed_values", "values": ["US", "UK", "CA", "DE", "PK", "IN"]},
+    {"column": "signup_date", "type": "date", "format": "%Y-%m-%d"}
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-11-26T12:35:04.818680+00:00",
+  "profile": {
+    "dataset_name": "customers",
+    "row_count": 500,
+    "column_count": 5,
+    "memory_usage_bytes": 125008,
+    "duplicate_row_count": 0,
+    "generated_at": "2026-11-26T12:35:04.385616+00:00",
+    "columns": [
+      {
+        "name": "customer_id",
+        "dtype": "int64",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 500,
+        "unique_pct": 100.0,
+        "is_numeric": true,
+        "numeric_stats": {
+          "min": 1.0,
+          "max": 500.0,
+          "mean": 250.5,
+          "median": 250.5,
+          "std": 144.33727862198316,
+          "q1": 125.75,
+          "q3": 375.25
+        },
+        "categorical_top_values": null,
+        "outlier_count": 0,
+        "outlier_method": "iqr"
+      },
+      {
+        "name": "full_name",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 500,
+        "unique_pct": 100.0,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "Customer 1",
+            1
+          ],
+          [
+            "Customer 2",
+            1
+          ],
+          [
+            "Customer 3",
+            1
+          ],
+          [
+            "Customer 4",
+            1
+          ],
+          [
+            "Customer 5",
+            1
+          ],
+          [
+            "Customer 6",
+            1
+          ],
+          [
+            "Customer 7",
+            1
+          ],
+          [
+            "Customer 8",
+            1
+          ],
+          [
+            "Customer 9",
+            1
+          ],
+          [
+            "Customer 10",
+            1
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      },
+      {
+        "name": "email",
+        "dtype": "str",
+        "missing_count": 10,
+        "missing_pct": 2.0,
+        "unique_count": 490,
+        "unique_pct": 98.0,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "customer1@example.com",
+            1
+          ],
+          [
+            "customer2@example.com",
+            1
+          ],
+          [
+            "customer3@example.com",
+            1
+          ],
+          [
+            "customer4@example.com",
+            1
+          ],
+          [
+            "customer5@example.com",
+            1
+          ],
+          [
+            "customer6@example.com",
+            1
+          ],
+          [
+            "customer7example.com",
+            1
+          ],
+          [
+            "customer8@example.com",
+            1
+          ],
+          [
+            "customer9example.com",
+            1
+          ],
+          [
+            "customer10@example.com",
+            1
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      },
+      {
+        "name": "signup_date",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 337,
+        "unique_pct": 67.4,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "2024-11-28",
+            4
+          ],
+          [
+            "2024-10-04",
+            4
+          ],
+          [
+            "2025-04-27",
+            4
+          ],
+          [
+            "2025-01-15",
+            4
+          ],
+          [
+            "2024-03-25",
+            4
+          ],
+          [
+            "2024-09-20",
+            3
+          ],
+          [
+            "2024-09-16",
+            3
+          ],
+          [
+            "2024-02-26",
+            3
+          ],
+          [
+            "2025-03-06",
+            3
+          ],
+          [
+            "2024-10-27",
+            3
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      },
+      {
+        "name": "country",
+        "dtype": "str",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "unique_count": 6,
+        "unique_pct": 1.2,
+        "is_numeric": false,
+        "numeric_stats": null,
+        "categorical_top_values": [
+          [
+            "US",
+            87
+          ],
+          [
+            "DE",
+            87
+          ],
+          [
+            "UK",
+            85
+          ],
+          [
+            "IN",
+            85
+          ],
+          [
+            "CA",
+            80
+          ],
+          [
+            "PK",
+            76
+          ]
+        ],
+        "outlier_count": null,
+        "outlier_method": null
+      }
+    ]
+  },
+  "score": {
+    "dataset_name": "customers",
+    "overall_score": 99.61,
+    "completeness_score": 99.6,
+    "uniqueness_score": 100.0,
+    "validity_score": 99.24,
+    "consistency_score": 100.0,
+    "weights": {
+      "completeness": 0.3,
+      "uniqueness": 0.2,
+      "validity": 0.35,
+      "consistency": 0.15
+    },
+    "explanation": "Overall = completeness*0.30 + uniqueness*0.20 + validity*0.35 + consistency*0.15 = 99.6*0.30 + 100.0*0.20 + 99.2*0.35 + 100.0*0.15 = 99.6",
+    "top_issues": [
+      {
+        "dimension": "validity",
+        "column_or_rule": "email:regex",
+        "impact": 3.8,
+        "detail": "19/500 records failed (value does not match pattern '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')"
+      },
+      {
+        "dimension": "completeness",
+        "column_or_rule": "email",
+        "impact": 2.0,
+        "detail": "2.0% missing"
+      }
+    ]
+  },
+  "validation": {
+    "dataset_name": "customers",
+    "row_count": 500,
+    "passed": false,
+    "total_rules": 5,
+    "passed_rules": 4,
+    "failed_record_count": 19,
+    "results": [
+      {
+        "column": "customer_id",
+        "type": "not_null",
+        "label": "customer_id:not_null",
+        "severity": "error",
+        "total_checked": 500,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      },
+      {
+        "column": "customer_id",
+        "type": "unique",
+        "label": "customer_id:unique",
+        "severity": "error",
+        "total_checked": 500,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      },
+      {
+        "column": "email",
+        "type": "regex",
+        "label": "email:regex",
+        "severity": "error",
+        "total_checked": 500,
+        "failed_count": 19,
+        "pass_rate": 96.2,
+        "failure_reason": "value does not match pattern '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'",
+        "example_failed_indices": [
+          6,
+          8,
+          41,
+          67,
+          135,
+          151,
+          173,
+          203,
+          240,
+          245,
+          297,
+          319,
+          332,
+          354,
+          400,
+          429,
+          462,
+          496,
+          497
+        ]
+      },
+      {
+        "column": "country",
+        "type": "allowed_values",
+        "label": "country:allowed_values",
+        "severity": "error",
+        "total_checked": 500,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      },
+      {
+        "column": "signup_date",
+        "type": "date",
+        "label": "signup_date:date",
+        "severity": "error",
+        "total_checked": 500,
+        "failed_count": 0,
+        "pass_rate": 100.0,
+        "failure_reason": "",
+        "example_failed_indices": []
+      }
+    ]
+  },
+  "drift": null
+}
